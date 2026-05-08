@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estrategia de Precios: Sistema de Lealtad Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Warm Neutrals with Slate and Emerald Accents (bg-stone-50, text-slate-800, emerald-600 for primary actions, amber-600 for highlights) -->
+    <!-- Application Structure Plan: The SPA is structured as an executive briefing dashboard designed to build the case for the proposed pricing strategy. It abandons the linear text report for a task-oriented flow: 1. Market Context (Why invest?), 2. Competitive Analysis (Who is doing what?), 3. Interactive Pricing & ROI (Our proposal simulated), and 4. Technological Justification (Why we win). This allows stakeholders to understand the market gap before seeing the price, and immediately calculate the feasibility through the ROI tool. -->
+    <!-- Visualization & Content Choices: 1. Market Context -> Dynamic Stats -> HTML/CSS styled metric cards -> Highlights key LTV/ticket growth. 2. Competitive Landscape -> Scatter/Bubble Concept adapted to Bar Chart -> Chart.js -> Allows visual comparison of Entry vs Pro prices across the fragmented market. 3. Pricing Proposal -> Interactive Toggle & ROI Slider -> JS DOM manipulation -> Lets users see annual savings and dynamically calculate how many customers are needed to break even based on average ticket size. 4. Strategic Features -> Interactive Accordion/Grid -> HTML/JS -> Organizes technical details into digestible, clickable insights. Confirming NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            min-height: 350px;
+            max-height: 500px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-stone-200 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <span class="text-2xl">💳</span>
+                    <span class="font-bold text-slate-900 tracking-tight">Loyalty<span class="text-emerald-600">Arch</span></span>
+                </div>
+                <div class="hidden md:flex space-x-1">
+                    <a href="#contexto" class="px-4 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 transition-colors">Contexto</a>
+                    <a href="#competencia" class="px-4 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 transition-colors">Competencia</a>
+                    <a href="#precios" class="px-4 py-2 rounded-md text-sm font-medium text-emerald-700 bg-emerald-50 transition-colors">Precios & ROI</a>
+                    <a href="#tecnologia" class="px-4 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 transition-colors">Tecnología</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16">
+        
+        <header class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-wide uppercase mb-6 shadow-sm border border-amber-200">
+                <span>📍</span> Mercado Objetivo: México
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+                Arquitectura de Precios para el Futuro de la <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">Fidelización</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                Análisis interactivo de las dinámicas del mercado, posicionamiento frente a la competencia y simulación de rentabilidad para nuestro nuevo SaaS de lealtad digital.
+            </p>
+        </header>
+
+        <section id="contexto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">El Ecosistema de Fidelización</h2>
+                <p class="text-slate-600 max-w-4xl">
+                    Esta sección resume el comportamiento del consumidor mexicano y los indicadores clave de rendimiento (KPIs) que justifican la adopción de plataformas de lealtad en las PyMEs. Los datos revelan un mercado en transición acelerada hacia soluciones sin fricción.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-stone-200 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">📈</div>
+                    <div class="text-4xl font-extrabold text-emerald-600 mb-2">+40%</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Incremento en Gasto</h3>
+                    <p class="text-sm text-slate-600">Los miembros activos de programas de recompensas gastan en promedio un 40% más que los clientes esporádicos o no afiliados.</p>
+                </div>
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-stone-200 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">🛒</div>
+                    <div class="text-4xl font-extrabold text-emerald-600 mb-2">+30%</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Expansión del Ticket</h3>
+                    <p class="text-sm text-slate-600">Crecimiento del ticket promedio experimentado por los comercios en los primeros meses de implementación de programas por escalafón.</p>
+                </div>
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-stone-200 hover:shadow-md transition-shadow border-l-4 border-l-amber-500">
+                    <div class="text-4xl mb-4">⚠️</div>
+                    <div class="text-4xl font-extrabold text-amber-600 mb-2">29%</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Abandono por Fricción</h3>
+                    <p class="text-sm text-slate-600">Porcentaje de consumidores que han abandonado una marca exclusivamente debido a una experiencia de usuario deficiente o engorrosa.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="competencia" class="bg-white border-y border-stone-200 py-20 mb-24 scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">Radiografía Competitiva</h2>
+                    <p class="text-slate-600">
+                        El mercado mexicano está fragmentado. Interactúa con el gráfico inferior para comparar nuestra estrategia de precios propuesta frente a los segmentos corporativos (alto costo) y de volumen (bajo costo). Observa cómo nuestra propuesta se sitúa estratégicamente en el segmento "Value Premium".
+                    </p>
+                </div>
+
+                <div class="bg-stone-50 p-4 md:p-6 rounded-2xl border border-stone-200 mb-8">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-4">
+                        <h3 class="font-bold text-slate-800">Costo Mensual (MXN) por Proveedor</h3>
+                        <div class="flex gap-2">
+                            <button id="btnViewAll" class="px-3 py-1 text-xs font-bold rounded-md bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors">Todos</button>
+                            <button id="btnViewCorporate" class="px-3 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-slate-600 hover:bg-stone-100 transition-colors">Corporativos</button>
+                            <button id="btnViewVolume" class="px-3 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-slate-600 hover:bg-stone-100 transition-colors">Volumen</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="competitorChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 text-center">Nota: Los precios de Loyals.pro fueron convertidos de USD a MXN. SMS Masivos opera bajo un modelo de pago por uso (no graficado).</p>
+                </div>
+
+                <div class="overflow-x-auto hide-scrollbar border border-stone-200 rounded-xl shadow-sm">
+                    <table class="min-w-full divide-y divide-stone-200 text-sm">
+                        <thead class="bg-stone-100">
+                            <tr>
+                                <th scope="col" class="px-6 py-4 text-left font-bold text-slate-800 uppercase tracking-wider">Proveedor</th>
+                                <th scope="col" class="px-6 py-4 text-left font-bold text-slate-800 uppercase tracking-wider">Enfoque</th>
+                                <th scope="col" class="px-6 py-4 text-left font-bold text-slate-800 uppercase tracking-wider">Plan Entrada</th>
+                                <th scope="col" class="px-6 py-4 text-left font-bold text-slate-800 uppercase tracking-wider">Plan Superior</th>
+                                <th scope="col" class="px-6 py-4 text-left font-bold text-slate-800 uppercase tracking-wider">Cuota Inicial (Setup)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-stone-100">
+                            <tr class="hover:bg-stone-50 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-slate-900">Vivaad Cards</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-600">Premium / Consultoría</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-amber-600 font-medium">$599 (Flash)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-red-600 font-medium">$4,399 (PRO)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-500">$2,799 - $3,499 MXN</td>
+                            </tr>
+                            <tr class="hover:bg-stone-50 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-slate-900">Bumerang Cards</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-600">Agencias / Multi-local</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-amber-600 font-medium">$1,499 (Arranque)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-red-600 font-medium">$4,399 (Comercial)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-500">Ninguna</td>
+                            </tr>
+                            <tr class="hover:bg-stone-50 transition-colors bg-emerald-50/30">
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-emerald-800">Nuestra Propuesta</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-emerald-700 font-medium">Value Premium / PLG</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-emerald-600 font-bold">$499 (Normal)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-emerald-600 font-bold">$1,299 (Pro)</td>
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-emerald-600">$0 MXN</td>
+                            </tr>
+                            <tr class="hover:bg-stone-50 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-slate-900">Woncards</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-600">Volumen / Geolocalización</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-green-600 font-medium">$399 (Básico)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-green-600 font-medium">$749 (Empresa)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-500">Ninguna</td>
+                            </tr>
+                            <tr class="hover:bg-stone-50 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-slate-900">Tago Card</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-600">Ultra-simplicidad</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-green-600 font-medium">$349 (Único)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-400 font-medium">N/A</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-500">Ninguna</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="precios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 scroll-mt-24">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Propuesta de Precios y Simulador de Retorno</h2>
+                <p class="text-slate-600 max-w-4xl">
+                    Nuestra estrategia evade la estigmatización del bajo costo pero destruye la barrera de entrada de las opciones corporativas. Aquí puedes explorar los planes "Normal" y "Pro", alternar entre pago mensual y anual, y utilizar el simulador inferior para comprobar qué tan fácil es para el comerciante amortizar el sistema basado en su ticket promedio.
+                </p>
+            </div>
+
+            <div class="flex justify-center mb-10">
+                <div class="bg-stone-200 p-1 rounded-full inline-flex relative shadow-inner">
+                    <button id="toggleMonthly" class="relative z-10 px-6 py-2 rounded-full text-sm font-bold w-32 transition-all text-slate-900 bg-white shadow-sm">Mensual</button>
+                    <button id="toggleAnnual" class="relative z-10 px-6 py-2 rounded-full text-sm font-medium w-32 transition-all text-slate-500 hover:text-slate-900">Anual <span class="absolute -top-3 -right-6 bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm rotate-12">-16.6%</span></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
+                
+                <div class="bg-white rounded-3xl p-8 border-2 border-stone-100 shadow-sm hover:border-emerald-200 transition-colors relative flex flex-col">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold text-slate-900">Paquete Normal</h3>
+                        <p class="text-slate-500 text-sm mt-2">Penetración masiva. Evade estigmatización de bajo costo. Ideal para PyMEs independientes (cafeterías, barberías).</p>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex items-baseline">
+                            <span class="text-5xl font-extrabold text-slate-900" id="priceNormal">499</span>
+                            <span class="text-xl text-slate-500 ml-1 font-medium">MXN</span>
+                            <span class="text-slate-400 ml-1" id="periodNormal">/mes</span>
+                        </div>
+                        <p class="text-emerald-600 text-sm font-bold mt-2 opacity-0 transition-opacity" id="savingsNormal">¡Ahorras $998 MXN al año!</p>
+                    </div>
+                    <div class="flex-grow">
+                        <ul class="space-y-4 text-sm text-slate-700">
+                            <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✓</span> <span class="font-semibold text-slate-900">Cuota Setup: $0 MXN</span></li>
+                            <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✓</span> Clientes e Instalaciones de Tarjeta ILIMITADAS</li>
+                            <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✓</span> 1 Sucursal Física</li>
+                            <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✓</span> Hasta 3 Promociones/Mecánicas simultáneas</li>
+                            <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✓</span> 5 Cuentas de Administrador (Staff)</li>
+                            <li class="flex items-start"><span class="text-emerald-500 mr-2 font-bold">✓</span> Notificaciones Push Ilimitadas (Manuales)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+                <div class="bg-slate-900 rounded-3xl p-8 border-2 border-slate-800 shadow-xl relative flex flex-col transform md:-translate-y-4">
+                    <div class="absolute top-0 right-8 transform -translate-y-1/2">
+                        <span class="bg-gradient-to-r from-emerald-500 to-teal-400 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg">El más rentable</span>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold text-white">Paquete Pro</h3>
+                        <p class="text-slate-400 text-sm mt-2">Orquestación automatizada. Agresión directa a los márgenes del segmento corporativo sin cuotas de inscripción.</p>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex items-baseline">
+                            <span class="text-5xl font-extrabold text-white" id="pricePro">1,299</span>
+                            <span class="text-xl text-slate-400 ml-1 font-medium">MXN</span>
+                            <span class="text-slate-500 ml-1" id="periodPro">/mes</span>
+                        </div>
+                        <p class="text-emerald-400 text-sm font-bold mt-2 opacity-0 transition-opacity" id="savingsPro">¡Ahorras $2,598 MXN al año!</p>
+                    </div>
+                    <div class="flex-grow">
+                        <ul class="space-y-4 text-sm text-slate-300">
+                            <li class="flex items-start"><span class="text-emerald-400 mr-2 font-bold">✓</span> Todo lo del Paquete Normal</li>
+                            <li class="flex items-start"><span class="text-emerald-400 mr-2 font-bold">✓</span> Hasta 10 Sucursales y 10 Promociones</li>
+                            <li class="flex items-start"><span class="text-emerald-400 mr-2 font-bold">✓</span> 50 Cuentas de Administrador</li>
+                            <li class="flex items-start bg-slate-800/50 p-2 rounded-lg border border-slate-700/50"><span class="text-emerald-400 mr-2 font-bold">📍</span> <strong class="text-white">Geolocalización Automática (Geofencing) a 200m</strong></li>
+                            <li class="flex items-start"><span class="text-emerald-400 mr-2 font-bold">✓</span> Automatización de Marketing (CRM Activo)</li>
+                            <li class="flex items-start"><span class="text-emerald-400 mr-2 font-bold">✓</span> Programa de Referencias y Acceso API</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="max-w-4xl mx-auto bg-emerald-50 rounded-2xl p-6 md:p-8 border border-emerald-100 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-3xl">🧮</span>
+                    <h3 class="text-xl font-bold text-emerald-900">Simulador de Retorno de Inversión (ROI) para Comercios</h3>
+                </div>
+                <p class="text-sm text-emerald-800 mb-6">
+                    Ajusta el ticket promedio del cliente para ver cuántos clientes fidelizados necesita recuperar el comercio al mes para pagar la suscripción de la plataforma. (Basado en precios mensuales).
+                </p>
+                
+                <div class="mb-8">
+                    <div class="flex justify-between items-end mb-2">
+                        <label for="ticketSlider" class="font-bold text-slate-800">Ticket Promedio del Comercio:</label>
+                        <span class="text-2xl font-extrabold text-emerald-700">$<span id="ticketDisplay">150</span> MXN</span>
+                    </div>
+                    <input type="range" id="ticketSlider" min="50" max="1000" step="50" value="150" class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                    <div class="flex justify-between text-xs text-slate-500 mt-2">
+                        <span>$50 (Heladería)</span>
+                        <span>$500 (Restaurante)</span>
+                        <span>$1000+ (Clínica/Boutique)</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm text-center">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Para amortizar el Paquete Normal</p>
+                        <p class="text-3xl font-bold text-slate-900"><span id="roiNormal">3.3</span> <span class="text-base font-normal text-slate-600">clientes extra/mes</span></p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm text-center">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Para amortizar el Paquete Pro</p>
+                        <p class="text-3xl font-bold text-slate-900"><span id="roiPro">8.7</span> <span class="text-base font-normal text-slate-600">clientes extra/mes</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tecnologia" class="bg-stone-900 text-stone-100 py-20 border-t border-stone-800 scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 md:text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold text-white mb-4">Arquitectura Tecnológica que Justifica el Valor</h2>
+                    <p class="text-stone-400">
+                        El sistema no debe competir solo por precio, sino mitigar la fricción operativa. Explora las características núcleo que aseguran altas tasas de conversión y justifican el costo de los paquetes premium.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="bg-stone-800 p-6 rounded-2xl border border-stone-700 hover:border-emerald-500 transition-colors cursor-pointer group" onclick="toggleDetail('tech1')">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform origin-left">📱</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Billeteras Nativas (Cero Apps)</h3>
+                        <p class="text-sm text-stone-400">Eludir la descarga de apps usando Apple y Google Wallet.</p>
+                        <div id="tech1" class="hidden mt-4 pt-4 border-t border-stone-600 text-sm text-stone-300">
+                            Apropiación visual de la marca en el dispositivo del usuario. Habilita notificaciones push como canal de comunicación gratuito, eludiendo costos variables de SMS (que rondan los $0.40 MXN). Actualización dinámica de saldos en tiempo real.
+                        </div>
+                    </div>
+
+                    
+                    <div class="bg-stone-800 p-6 rounded-2xl border border-stone-700 hover:border-emerald-500 transition-colors cursor-pointer group" onclick="toggleDetail('tech2')">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform origin-left">📍</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Geofencing Automático</h3>
+                        <p class="text-sm text-stone-400">Notificaciones basadas en la proximidad al local.</p>
+                        <div id="tech2" class="hidden mt-4 pt-4 border-t border-stone-600 text-sm text-stone-300">
+                            Característica estrella del Paquete Pro. Envía alertas push automáticas cuando un dispositivo detecta que está a menos de 200 metros de la sucursal, capturando tráfico peatonal incidental y forzando visitas no planeadas.
+                        </div>
+                    </div>
+
+                    
+                    <div class="bg-stone-800 p-6 rounded-2xl border border-stone-700 hover:border-emerald-500 transition-colors cursor-pointer group" onclick="toggleDetail('tech3')">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform origin-left">⚙️</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Versatilidad Estructural</h3>
+                        <p class="text-sm text-stone-400">Soporte para múltiples mecánicas de fidelización.</p>
+                        <div id="tech3" class="hidden mt-4 pt-4 border-t border-stone-600 text-sm text-stone-300">
+                            Permite configurar: Sistemas de sellos (Punchcards), Acumulación de puntos, Cashback (monedero electrónico), Membresías escalonadas (Tiers) y Tarjetas de prepago para capturar capital de trabajo por adelantado.
+                        </div>
+                    </div>
+
+                    
+                    <div class="bg-stone-800 p-6 rounded-2xl border border-stone-700 hover:border-emerald-500 transition-colors cursor-pointer group" onclick="toggleDetail('tech4')">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform origin-left">📊</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Propiedad de Datos (1st Party)</h3>
+                        <p class="text-sm text-stone-400">Recuperación de la identidad del comprador.</p>
+                        <div id="tech4" class="hidden mt-4 pt-4 border-t border-stone-600 text-sm text-stone-300">
+                            Evita la dependencia de apps de terceros (Delivery). Recopila nombre y contacto en el escaneo inicial. Alimenta un Dashboard avanzado para medir aumento real del ticket, segmentar campañas y automatizar recompensas CRM (cumpleaños, inactividad).
+                        </div>
+                    </div>
+
+                </div>
+                <p class="text-center text-xs text-stone-500 mt-8 italic">Haz clic en las tarjetas para expandir la justificación tecnológica.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-950 text-stone-500 py-8 text-center text-sm border-t border-stone-900">
+        <p>Análisis Estratégico y Arquitectura de Precios basado en reporte "Precios Tarjetas Lealtad en México".</p>
+        <p class="mt-2">Todos los valores monetarios están en Pesos Mexicanos (MXN).</p>
+    </footer>
+
+    <script>
+        
+        let pricingState = 'mensual';
+        const pricingData = {
+            mensual: { normal: 499, pro: 1299, label: '/mes' },
+            anual: { normal: 4990, pro: 12990, label: '/año' }
+        };
+
+        const elements = {
+            btnMensual: document.getElementById('toggleMonthly'),
+            btnAnual: document.getElementById('toggleAnnual'),
+            priceNormal: document.getElementById('priceNormal'),
+            pricePro: document.getElementById('pricePro'),
+            periodNormal: document.getElementById('periodNormal'),
+            periodPro: document.getElementById('periodPro'),
+            savingsNormal: document.getElementById('savingsNormal'),
+            savingsPro: document.getElementById('savingsPro'),
+            ticketSlider: document.getElementById('ticketSlider'),
+            ticketDisplay: document.getElementById('ticketDisplay'),
+            roiNormal: document.getElementById('roiNormal'),
+            roiPro: document.getElementById('roiPro')
+        };
+
+        
+        function formatNumber(num) {
+            return num.toLocaleString('es-MX');
+        }
+
+        function updatePricingUI(state) {
+            pricingState = state;
+            
+            if (state === 'mensual') {
+                elements.btnMensual.className = 'relative z-10 px-6 py-2 rounded-full text-sm font-bold w-32 transition-all text-slate-900 bg-white shadow-sm';
+                elements.btnAnual.className = 'relative z-10 px-6 py-2 rounded-full text-sm font-medium w-32 transition-all text-slate-500 hover:text-slate-900';
+                
+                elements.savingsNormal.classList.replace('opacity-100', 'opacity-0');
+                elements.savingsPro.classList.replace('opacity-100', 'opacity-0');
+            } else {
+                elements.btnAnual.className = 'relative z-10 px-6 py-2 rounded-full text-sm font-bold w-32 transition-all text-slate-900 bg-white shadow-sm';
+                elements.btnMensual.className = 'relative z-10 px-6 py-2 rounded-full text-sm font-medium w-32 transition-all text-slate-500 hover:text-slate-900';
+                
+                elements.savingsNormal.classList.replace('opacity-0', 'opacity-100');
+                elements.savingsPro.classList.replace('opacity-0', 'opacity-100');
+            }
+
+            
+            let targetNormal = pricingData[state].normal;
+            let targetPro = pricingData[state].pro;
+            
+            elements.priceNormal.innerText = formatNumber(targetNormal);
+            elements.pricePro.innerText = formatNumber(targetPro);
+            elements.periodNormal.innerText = pricingData[state].label;
+            elements.periodPro.innerText = pricingData[state].label;
+        }
+
+        elements.btnMensual.addEventListener('click', () => updatePricingUI('mensual'));
+        elements.btnAnual.addEventListener('click', () => updatePricingUI('anual'));
+
+        
+        function calculateROI() {
+            const ticketSize = parseFloat(elements.ticketSlider.value);
+            elements.ticketDisplay.innerText = formatNumber(ticketSize);
+            
+            
+            const costNormal = pricingData.mensual.normal;
+            const costPro = pricingData.mensual.pro;
+
+            
+            const clientsNormal = costNormal / ticketSize;
+            const clientsPro = costPro / ticketSize;
+
+            elements.roiNormal.innerText = clientsNormal.toFixed(1);
+            elements.roiPro.innerText = clientsPro.toFixed(1);
+        }
+
+        elements.ticketSlider.addEventListener('input', calculateROI);
+
+        
+        function toggleDetail(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        
+        const rawChartData = [
+            { name: 'Nuestra Propuesta', type: 'Propuesta', base: 499, pro: 1299 },
+            { name: 'Tago Card', type: 'Volumen', base: 349, pro: null },
+            { name: 'Woncards', type: 'Volumen', base: 399, pro: 749 },
+            { name: 'Loyals.pro (USD conv)', type: 'Volumen', base: 580, pro: 980 }, 
+            { name: 'Bumerang Cards', type: 'Corporativo', base: 1499, pro: 4399 },
+            { name: 'Vivaad Cards', type: 'Corporativo', base: 2499, pro: 4399 } 
+        ];
+
+        let competitorChart;
+
+        function initChart(filter = 'all') {
+            const ctx = document.getElementById('competitorChart').getContext('2d');
+            
+            let filteredData = rawChartData;
+            if (filter === 'corporate') {
+                filteredData = rawChartData.filter(d => d.type === 'Corporativo' || d.type === 'Propuesta');
+            } else if (filter === 'volume') {
+                filteredData = rawChartData.filter(d => d.type === 'Volumen' || d.type === 'Propuesta');
+            }
+
+            const labels = filteredData.map(d => d.name);
+            const basePrices = filteredData.map(d => d.base);
+            const proPrices = filteredData.map(d => d.pro);
+
+            
+            const baseColors = filteredData.map(d => d.type === 'Propuesta' ? 'rgba(16, 185, 129, 0.9)' : 'rgba(148, 163, 184, 0.7)');
+            const baseBorders = filteredData.map(d => d.type === 'Propuesta' ? 'rgb(5, 150, 105)' : 'rgb(100, 116, 139)');
+            const proColors = filteredData.map(d => d.type === 'Propuesta' ? 'rgba(4, 120, 87, 0.9)' : 'rgba(71, 85, 105, 0.8)');
+            const proBorders = filteredData.map(d => d.type === 'Propuesta' ? 'rgb(6, 78, 59)' : 'rgb(51, 65, 85)');
+
+            if (competitorChart) {
+                competitorChart.destroy();
+            }
+
+            competitorChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Plan Entrada / Básico (MXN)',
+                            data: basePrices,
+                            backgroundColor: baseColors,
+                            borderColor: baseBorders,
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Plan Superior / Pro (MXN)',
+                            data: proPrices,
+                            backgroundColor: proColors,
+                            borderColor: proBorders,
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) label += ': ';
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(context.parsed.y);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Costo Mensual (MXN)' },
+                            ticks: { callback: function(value) { return '$' + value; } }
+                        }
+                    }
+                }
+            });
+        }
+
+        
+        document.getElementById('btnViewAll').addEventListener('click', (e) => {
+            updateBtnStyles(e.target);
+            initChart('all');
+        });
+        document.getElementById('btnViewCorporate').addEventListener('click', (e) => {
+            updateBtnStyles(e.target);
+            initChart('corporate');
+        });
+        document.getElementById('btnViewVolume').addEventListener('click', (e) => {
+            updateBtnStyles(e.target);
+            initChart('volume');
+        });
+
+        function updateBtnStyles(activeBtn) {
+            const btns = [document.getElementById('btnViewAll'), document.getElementById('btnViewCorporate'), document.getElementById('btnViewVolume')];
+            btns.forEach(btn => {
+                btn.className = 'px-3 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-slate-600 hover:bg-stone-100 transition-colors';
+            });
+            activeBtn.className = 'px-3 py-1 text-xs font-bold rounded-md bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors border border-transparent';
+        }
+
+        
+        window.addEventListener('load', () => {
+            initChart('all');
+            calculateROI();
+        });
+
+    </script>
+</body>
+</html>
